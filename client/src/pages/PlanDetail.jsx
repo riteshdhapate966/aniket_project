@@ -10,9 +10,11 @@ export default function PlanDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [deleting, setDeleting] = useState(false);
+  const [regenerating, setRegenerating] = useState(false);
 
   useEffect(() => {
     let active = true;
+    setLoading(true);
     api
       .get(`/plans/${id}`)
       .then((res) => active && setPlan(res.data.plan))
@@ -35,8 +37,22 @@ export default function PlanDetail() {
     }
   };
 
+  // Re-run generation with the same profile, then open the new plan.
+  const regenerate = async () => {
+    if (!plan) return;
+    setError('');
+    setRegenerating(true);
+    try {
+      const res = await api.post('/plans/generate', plan.profile);
+      navigate(`/plans/${res.data.plan._id}`);
+    } catch (err) {
+      setError(err.message);
+      setRegenerating(false);
+    }
+  };
+
   if (loading) return <div className="page-center">Loading plan…</div>;
-  if (error) {
+  if (error && !plan) {
     return (
       <div className="page-center">
         <div className="alert alert-error">{error}</div>
@@ -53,11 +69,33 @@ export default function PlanDetail() {
         <Link to="/history" className="btn btn-ghost">
           ← Back
         </Link>
-        <button className="btn btn-danger" onClick={remove} disabled={deleting}>
-          {deleting ? 'Deleting…' : 'Delete Plan'}
-        </button>
+        <div className="detail-actions">
+          <button className="btn btn-ghost" onClick={regenerate} disabled={regenerating || deleting}>
+            {regenerating ? 'Regenerating…' : '↻ Regenerate'}
+          </button>
+          <button className="btn btn-danger" onClick={remove} disabled={deleting || regenerating}>
+            {deleting ? 'Deleting…' : 'Delete'}
+          </button>
+        </div>
       </div>
-      <PlanView plan={plan} />
+
+      {error && <div className="alert alert-error">{error}</div>}
+
+      {regenerating ? (
+        <div className="form-panel">
+          <div className="loading-box">
+            <div className="loading-dots">
+              <span />
+              <span />
+              <span />
+            </div>
+            <p>Regenerating your plan with AI…</p>
+            <p className="muted small">This usually takes a few seconds.</p>
+          </div>
+        </div>
+      ) : (
+        <PlanView plan={plan} />
+      )}
     </div>
   );
 }

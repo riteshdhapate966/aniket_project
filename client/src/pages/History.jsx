@@ -42,11 +42,20 @@ export default function History() {
 
   return (
     <div className="history">
-      <h1>Your Fitness Plans</h1>
+      <div className="history-head">
+        <div>
+          <h1>Your Fitness Plans</h1>
+          <p className="muted">{plans.length} saved plan{plans.length === 1 ? '' : 's'}</p>
+        </div>
+        <Link to="/dashboard" className="btn btn-primary">
+          + Create New Plan
+        </Link>
+      </div>
       {error && <div className="alert alert-error">{error}</div>}
 
       {plans.length === 0 ? (
         <div className="empty-state">
+          <div className="empty-emoji">📭</div>
           <p>You haven't generated any plans yet.</p>
           <Link to="/dashboard" className="btn btn-primary">
             Generate your first plan
@@ -54,8 +63,8 @@ export default function History() {
         </div>
       ) : (
         <div className="plan-list">
-          {plans.map((p) => (
-            <div key={p._id} className="plan-card">
+          {plans.map((p, i) => (
+            <div key={p._id} className="plan-card" style={{ animationDelay: `${i * 0.06}s` }}>
               <div className="plan-card-body">
                 <h3>{p.profile?.fitnessGoal}</h3>
                 <p className="muted">

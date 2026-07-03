@@ -88,7 +88,7 @@ function getClient() {
 // Generates a structured fitness plan from a validated profile.
 export async function generateFitnessPlan(profile) {
   const ai = getClient();
-  const model = process.env.GEMINI_MODEL || 'gemini-2.0-flash';
+  const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
 
   let response;
   try {

@@ -80,7 +80,7 @@ Configure `server/.env`:
 | `JWT_SECRET`      | Long random string for signing tokens                    |
 | `JWT_EXPIRES_IN`  | Token lifetime (default `7d`)                            |
 | `GEMINI_API_KEY`  | Your Google Gemini API key                               |
-| `GEMINI_MODEL`    | Model name (default `gemini-2.0-flash`)                  |
+| `GEMINI_MODEL`    | Model name (default `gemini-2.5-flash`)                  |
 | `CLIENT_URL`      | Allowed frontend origin(s), comma-separated              |
 
 ### 2. Frontend

@@ -12,7 +12,7 @@ export default function Navbar() {
 
   return (
     <header className="navbar">
-      <Link to={user ? '/dashboard' : '/login'} className="brand">
+      <Link to={user ? '/history' : '/login'} className="brand">
         💪 AI Fitness Planner
       </Link>
       <nav className="nav-links">

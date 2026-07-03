@@ -22,7 +22,7 @@ export default function Register() {
     setLoading(true);
     try {
       await register(form.name, form.email, form.password);
-      navigate('/dashboard', { replace: true });
+      navigate('/history', { replace: true });
     } catch (err) {
       setError(err.message);
     } finally {

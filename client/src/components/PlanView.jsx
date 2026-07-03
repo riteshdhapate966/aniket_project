@@ -1,3 +1,5 @@
+import Markdown, { stripMd } from './Markdown.jsx';
+
 // Presentational component that renders a generated fitness plan.
 export default function PlanView({ plan }) {
   if (!plan) return null;
@@ -29,12 +31,12 @@ export default function PlanView({ plan }) {
 
       <section className="card">
         <h3>🏋️ Workout Plan</h3>
-        <p className="pre">{plan.workoutPlan}</p>
+        <Markdown>{plan.workoutPlan}</Markdown>
       </section>
 
       <section className="card">
         <h3>🥗 Diet Suggestions</h3>
-        <p className="pre">{plan.dietSuggestions}</p>
+        <Markdown>{plan.dietSuggestions}</Markdown>
       </section>
 
       {plan.weeklySchedule?.length > 0 && (
@@ -43,11 +45,11 @@ export default function PlanView({ plan }) {
           <div className="schedule-grid">
             {plan.weeklySchedule.map((d, i) => (
               <div key={i} className="schedule-day">
-                <div className="schedule-day-name">{d.day}</div>
-                <div className="schedule-focus">{d.focus}</div>
+                <div className="schedule-day-name">{stripMd(d.day)}</div>
+                <div className="schedule-focus">{stripMd(d.focus)}</div>
                 <ul>
                   {d.activities?.map((a, j) => (
-                    <li key={j}>{a}</li>
+                    <li key={j}>{stripMd(a)}</li>
                   ))}
                 </ul>
               </div>
@@ -61,7 +63,7 @@ export default function PlanView({ plan }) {
           <h3>💡 Fitness Tips</h3>
           <ul className="tips">
             {plan.fitnessTips.map((t, i) => (
-              <li key={i}>{t}</li>
+              <li key={i}>{stripMd(t)}</li>
             ))}
           </ul>
         </section>
@@ -70,7 +72,7 @@ export default function PlanView({ plan }) {
       {plan.motivationMessage && (
         <section className="card motivation">
           <h3>🔥 Weekly Motivation</h3>
-          <p>{plan.motivationMessage}</p>
+          <p>{stripMd(plan.motivationMessage)}</p>
         </section>
       )}
     </div>
